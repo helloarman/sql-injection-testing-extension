@@ -38,19 +38,63 @@
     </section>
 
     <section class="section row">
-      <div class="field-group">
-        <label class="section-title" for="intervalInput">Wait Interval (sec)</label>
-        <input id="intervalInput" type="number" min="0.1" step="0.5" value="1" />
+      <div class="field-group interval-group">
+        <div class="section-header">
+          <label class="section-title" for="intervalInput">Wait (sec)</label>
+          <label class="checkbox-inline" for="randomIntervalCheck">
+            <input id="randomIntervalCheck" type="checkbox" checked />
+            <span>Random</span>
+          </label>
+        </div>
+        <div class="interval-inputs">
+          <input
+            id="intervalInput"
+            type="number"
+            min="0.1"
+            step="0.5"
+            value="1"
+            title="Minimum (or fixed) wait in seconds"
+          />
+          <span id="intervalDash" class="interval-dash">–</span>
+          <input
+            id="maxIntervalInput"
+            type="number"
+            min="0.1"
+            step="0.5"
+            value="3"
+            title="Maximum wait in seconds"
+          />
+        </div>
       </div>
-      <label class="checkbox-inline" for="submitCheck">
-        <input id="submitCheck" type="checkbox" />
-        <span>Submit form each step</span>
-      </label>
+      <div class="checkbox-stack">
+        <label class="checkbox-inline" for="submitCheck">
+          <input id="submitCheck" type="checkbox" />
+          <span>Submit form each step</span>
+        </label>
+        <label
+          class="checkbox-inline"
+          for="relaxAttributesCheck"
+          title="Changes input type to text and removes required, pattern, min/max, minlength/maxlength, step, readonly, disabled, and HTML5 form validation."
+        >
+          <input id="relaxAttributesCheck" type="checkbox" />
+          <span>Relax attributes (type="text", no validation)</span>
+        </label>
+      </div>
     </section>
 
     <section class="actions">
       <button id="runBtn" class="btn btn-primary" type="button">Run Test</button>
       <button id="stopBtn" class="btn btn-danger" type="button" disabled>Stop</button>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <label class="section-title">Results <span id="resultsSummary" class="results-summary"></span></label>
+        <button id="clearResultsBtn" class="link-btn" type="button">Clear</button>
+      </div>
+      <div id="resultsList" class="results-list">
+        <p class="empty-state">Results per test input will appear here.</p>
+      </div>
     </section>
 
     <footer id="statusBar" class="status-bar" aria-live="polite">
